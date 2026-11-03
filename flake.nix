@@ -6,8 +6,14 @@
     flake-utils.url = "github:numtide/flake-utils";
   };
 
-  outputs = { self, nixpkgs, flake-utils }:
-    flake-utils.lib.eachDefaultSystem (system:
+  outputs =
+    {
+      self,
+      nixpkgs,
+      flake-utils,
+    }:
+    flake-utils.lib.eachDefaultSystem (
+      system:
       let
         pkgs = import nixpkgs {
           inherit system;
@@ -15,13 +21,7 @@
 
         version =
           let
-            rev =
-              if self ? shortRev then
-                self.shortRev
-              else if self ? dirtyShortRev then
-                self.dirtyShortRev
-              else
-                "unknown-dirty";
+            rev = self.shortRev or (self.dirtyShortRev or "unknown-dirty");
           in
           "${pkgs.lib.substring 0 8 self.lastModifiedDate}-${rev}";
 
@@ -42,14 +42,16 @@
             chmod +x "$out/libexec/bunq/bunq.sh"
 
             makeWrapper "$out/libexec/bunq/bunq.sh" "$out/bin/bunq" \
-              --prefix PATH : ${pkgs.lib.makeBinPath [
-                pkgs.bash
-                pkgs.coreutils
-                pkgs.curl
-                pkgs.jq
-                pkgs.openssl
-                pkgs.util-linux
-              ]}
+              --prefix PATH : ${
+                pkgs.lib.makeBinPath [
+                  pkgs.bash
+                  pkgs.coreutils
+                  pkgs.curl
+                  pkgs.jq
+                  pkgs.openssl
+                  pkgs.util-linux
+                ]
+              }
 
             runHook postInstall
           '';

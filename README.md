@@ -1,5 +1,7 @@
 # 🤑 bunq.sh
 
+[![circus](https://build.brkn.lol/badge/bunq-sh.svg)](https://build.brkn.lol/badge/bunq-sh)
+
 **bunq.sh** is a succinct Bash script to interact with the [bunq API](https://doc.bunq.com/).
 It provides device registration, and allows fetching balances for checking
 and savings accounts.
